@@ -1,0 +1,15 @@
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: bytediarioia-legal
+    restart: unless-stopped
+    ports:
+      - "${PUERTO:-8080}:80"
+    volumes:
+      - ./docs:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/terminos"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
